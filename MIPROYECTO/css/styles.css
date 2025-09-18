@@ -1,0 +1,130 @@
+* { 
+  box-sizing: border-box; 
+}
+html, body { 
+  height: 100%; 
+  margin: 0; 
+}
+
+h1 { 
+  text-align: center; 
+  color: white; 
+  font-family: system-ui, sans-serif; 
+  margin: 20px 0; 
+}
+
+:root {
+  --cielo1: #142E90;
+  --cielo2: #155DFC;
+  --cielo3: #113DC0;
+  --glow: 255, 239, 180;
+}
+
+body {
+  background: 
+    radial-gradient(1200px 800px at 65% 20%, var(--cielo3) 0%, var(--cielo2) 45%, var(--cielo1) 100%),
+    linear-gradient(180deg, var(--cielo2), var(--cielo1));
+  font-family: system-ui, sans-serif;
+  color: white;
+}
+
+/* Fondo de Noche con estrellas */
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  box-shadow: 
+    10vw 15vh 0 0 rgba(255, 255, 255, 0.3),
+    30vw 40vh 0 0 rgba(255, 255, 255, 0.3),
+    50vw 70vh 0 0 rgba(255, 255, 255, 0.3),
+    70vw 20vh 0 0 rgba(255, 255, 255, 0.3),
+    85vw 60vh 0 0 rgba(255, 255, 255, 0.3),
+    20vw 50vh 0 0 rgba(255, 255, 255, 0.25),
+    60vw 90vh 0 0 rgba(255, 255, 255, 0.4),
+    90vw 10vh 0 0 rgba(255, 255, 255, 0.5),
+    80vw 40vh 0 0 rgba(255, 255, 255, 0.4),
+    10vw 75vh 0 0 rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 4s infinite ease-in-out alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.4; }
+  to { opacity: 0.8; }
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.constelacion {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+}
+
+/* 🔹 posiciones individuales de cada grupo */
+.grupo1 { top: 10%; left: 15%; }
+.grupo2 { top: 25%; left: 60%; }
+.grupo3 { top: 50%; left: 20%; }
+.grupo4 { top: 65%; left: 55%; }
+.grupo5 { top: 50%; left: 50%; transform: translate(-50%, -50%); /* centrado */ }
+
+.estrella {
+  --size: 50px;
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  margin-left: calc(var(--size)/-2);
+  margin-top: calc(var(--size)/-2);
+  opacity: .9;
+  animation: titilar 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(255,255,200,.8)) drop-shadow(0 0 24px rgba(255,239,180,.6));
+  cursor: pointer;
+}
+
+@keyframes titilar {
+  0%, 100% { opacity: .8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12) rotate(.001deg); }
+}
+
+.lineas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lineas line {
+  stroke: #FFF085;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(var(--glow), .6));
+}
+
+/* Resaltar Estrellas Existentes */
+.star-highlight {
+  position: absolute;
+  z-index: 10; /* Asegura que estas estrellas estén por encima */
+  box-shadow: 0 0 15px 4px rgba(255, 255, 255, 1); /* Brillo fuerte */
+  opacity: 1;
+  font-size: 2rem; /* Tamaño de las estrellas */
+}
+
+/* Estilo del título */
+.titulo {
+  position: absolute;
+  color: white;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+}
